@@ -14,25 +14,7 @@ The image measurement reproduces Owen's pipeline (`owen_focal_plane_scripts/`, a
 `owen_plots/focal_plane_scripts`, used with `focal_plane_refactor` + `focal_plane_overlay`), but in one
 place, without those two packages and with the sign fix described below.
 
-```mermaid
-flowchart TB
-  subgraph CAL["Calibration (once): run_calibration.py"]
-    direction TB
-    C1["Inputs<br/>focal-plane CCD .raw frames + record_tracking"] --> C2["Measure each frame<br/>LEDs → camera centre; star centroid"]
-    C2 --> C3["Offset per frame<br/>star − centre in pixels → (dEl, dEast)"]
-    C1 -. "requested RA/Dec + time → Az, El;<br/>is_tracking" .-> C4
-    C3 --> C4["Fit pointing model vs Az, El<br/>spherical (default) | ctbend | simple"]
-    C4 --> M[("output/pointing_model.yaml")]
-  end
-  subgraph PRED["Prediction (any run): run_prediction.py / run_overlay.py"]
-    direction TB
-    P1["Inputs<br/>time + requested RA/Dec (or encoder El, Az)"] --> P2["Requested Az, El<br/>apparent RA/Dec → Alt-Az"]
-    P2 --> P3["Camera centre<br/>requested Az, El + model offset"]
-    P3 --> P4["Project stars and sources<br/>catalogue or any RA/Dec"]
-    P4 --> P5["Predicted positions<br/>x_mm, y_mm, pixels, GIF overlays"]
-  end
-  M --> P3
-```
+<img src="docs/flowchart.svg" alt="Calibration and prediction flowchart" width="680">
 
 ## Quick start
 
