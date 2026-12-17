@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+matplotlib
+astropy>=5.0
+pyyaml
+# optional: background/source detection identical to Owen's focal_plane_refactor and ~8x faster;
+# without it an equivalent numpy/scipy implementation is used (offsets agree to ~0.1 arcmin rms)
+# sep

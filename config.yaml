@@ -1,0 +1,78 @@
+# pSCT pointing calibration: inputs, camera geometry and outputs.
+# Relative paths are relative to this folder (pSCT_pointing_correction).
+
+nights:
+  - name: May          # label used in file names and plots
+    folder: ../20260525  # *.raw focal-plane frames + a record_tracking log (any file name)
+  - name: June
+    folder: ../20260609
+
+output_dir: output
+model_file: output/pointing_model.yaml
+
+# Owen's original tables, only used for a cross-check plot (optional; delete to skip)
+reference_csv:
+  May: "../May; raw_data.csv"
+  June: "../June; raw_data.csv"
+
+time:
+  local_to_utc_hours: 7.0     # raw file names are Arizona local time (MST, no daylight saving)
+  max_tracking_gap_s: 15      # use the nearest record_tracking row within this many seconds
+
+# Focal-plane CCD (The Imaging Source 37514083, 2592x1944 Mono8) looking at the pSCT camera.
+# Values from Owen's overlay_config.yml / focal_plane_config.yml.
+camera:
+  rows: 1944
+  cols: 2592
+  mm_per_pixel: 0.482          # on the pSCT focal plane, per CCD pixel
+  mm_per_arcmin: 1.625         # pSCT plate scale -> 3.371 CCD px per arcmin
+  mirror_center: [1594.86, 1016.82]
+  center_offset: [5, 0]
+  led_coordinates:
+    - [2408.336, 645.459]
+    - [772.937, 1410.669]
+    - [772.784, 642.448]
+    - [1216.320, 1849.395]
+    - [1977.897, 1842.487]
+    - [2410.509, 1401.891]
+    - [1213.745, 203.140]
+    - [1973.441, 207.663]
+  led_threshold: 150
+  led_search_radius: 70
+  min_leds: 6
+  led_outlier_pix: 3.0         # LEDs further than this from the fit are dropped (down to min_leds)
+  max_led_rms_pix: 2.0
+  bkg_box: 64
+  bkg_filter: 3
+  detect_sigma: 5.0
+  min_area: 32
+  roi_halfwidth: 80            # star must be within +-80 CCD px of the camera centre
+  max_elongation: 0            # >0: skip sources with a/b above this (trails); off, as faint stars can be elongated too
+  max_offset_arcmin: 60
+
+  # Direction on the CCD image (x = column, y = row, row 0 at the top) of +El and of +East (+Az)
+  # on the sky. Owen's overlay assumed el_axis "-x", east_axis "-y"; the April pSCT star movies
+  # (camera centre measured blind against requested RA/Dec) require +El along +x, i.e. Owen's
+  # dEl had the wrong sign while his dEast was right. See README.md.
+  el_axis: "+x"
+  east_axis: "-y"
+
+model:
+  kind: spherical              # spherical (default) | ctbend | simple  -- see README.md
+  l_max: 1                     # spherical only: 1 = 8 parameters (as in the paper), 2 = 18 parameters
+  clip_sigma: 4.0              # iterative outlier rejection when fitting; 0 = none
+
+plots:
+  per_image: true              # full-frame + zoom overlay for every frame (and one PDF per night)
+  summary: true
+
+# Blind cross-check (run_overlay.py): prediction from the model + requested RA/Dec in the tracking
+# logs + frame times; the star movies in csv_files are only drawn underneath.
+overlay:
+  tracking_dir: ../cobalt_tracking_data   # record_tracking_*.txt (preferred) and skycam_data_*.txt
+  movies_dir: ../csv_files                # runX_star_matched/runX_image_frames.npy + runX_center_offsets.csv
+  output_dir: ../overlay_gifs
+  maglim: 7.5
+  radius_deg: 6.5
+  max_gap_s: 120                          # requested RA/Dec must be logged within this of every frame
+  fps: 2

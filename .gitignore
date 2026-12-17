@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+# per-frame overlay images and their PDFs (~100 MB): regenerate with run_calibration.py
+output/frames/
+output/frames_*.pdf
+# Owen's write-up (in his repository)
+owen_focal_plane_scripts/*.pdf
+# example prediction outputs (made with an earlier model)
+output/example_*

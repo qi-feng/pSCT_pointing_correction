@@ -1,0 +1,68 @@
+model: spherical
+l_max: 1
+convention: 'd = camera centre (boresight) minus requested position, on the sky, degrees. boresight_el = el + d_el;
+  boresight_az = az + d_east / cos(el). (el, az): apparent, unrefracted alt-az of the requested RA/Dec (the tracking
+  system logs apparent RA/Dec of date), or the encoder position. Model forms: see psct_pointing/common.py (E = elevation,
+  A = azimuth).'
+parameters:
+- 'a0: d_east*sinE <- P00(cosE)'
+- 'a1: d_east*sinE <- P10(cosE)'
+- 'a2: d_east*sinE <- -P11(cosE)*sinA'
+- 'a3: d_east*sinE <- P11(cosE)*cosA'
+- 'a4: d_el <- P00(cosE)'
+- 'a5: d_el <- P10(cosE)'
+- 'a6: d_el <- -P11(cosE)*sinA'
+- 'a7: d_el <- P11(cosE)*cosA'
+coefficients_deg:
+- 0.058842582581532535
+- 0.0028559303038176243
+- 0.08495998623324669
+- -0.03807099740776011
+- -0.11732830492056205
+- -0.160139372310319
+- -0.047905456739036206
+- -0.09747308331046221
+coefficient_errors_deg:
+- 0.0024849197948814
+- 0.004456143885674252
+- 0.0012833517595834058
+- 0.0017980280091138801
+- 0.0027318410005944416
+- 0.005228104470459393
+- 0.0014787094432356157
+- 0.0021143078130082624
+fit:
+  created_utc: '2026-12-17 20:58:58'
+  nights:
+    May: ../20260525
+    June: ../20260609
+  n_frames: 116
+  n_good: 110
+  n_used: 109
+  clipped_images:
+  - The Imaging Source Europe GmbH-37514083-2592-1944-Mono8-2026-05-25-21:43:28.raw
+  rms_arcmin:
+    d_el: 0.678
+    d_east: 0.523
+  leave_one_out_rms_arcmin:
+    d_el: 0.704
+    d_east: 0.546
+  n_parameters: 8
+  range_deg:
+    el:
+    - 42.03
+    - 83.48
+    az:
+    - 0.01
+    - 359.91
+focal_plane_ccd:
+  mm_per_pixel: 0.482
+  mm_per_arcmin: 1.625
+  el_axis: +x
+  east_axis: -y
+  mirror_center:
+  - 1594.86
+  - 1016.82
+  center_offset:
+  - 5
+  - 0
