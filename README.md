@@ -10,7 +10,7 @@ Two parts:
    for any times where the camera centre points and where any RA/Dec (bright catalogue stars, a source)
    lands on the pSCT camera. The telescope position can come from the requested RA/Dec or from the encoder El/Az.
 
-The image measurement reproduces Owen's pipeline (`owen_focal_plane_scripts/`, an unchanged copy of
+The image measurement reproduces Owen Karl's pipeline (`owen_focal_plane_scripts/`, an unchanged copy of
 `owen_plots/focal_plane_scripts`, used with `focal_plane_refactor` + `focal_plane_overlay`), but in one
 place, without those two packages and with the sign fix described below.
 
@@ -178,5 +178,6 @@ owen_focal_plane_scripts/   Owen's original scripts, for reference
 
 ## Acknowledgements
 
-Built on Owen's focal-plane pointing scripts and Qi Feng's `focal_plane_refactor` / `focal_plane_overlay`.
+Built on Owen Karl's focal-plane pointing scripts and Qi Feng's `focal_plane_refactor` / `focal_plane_overlay`.
+Emmett Olson worked on it.
 Code written with the help of Claude (Anthropic).
